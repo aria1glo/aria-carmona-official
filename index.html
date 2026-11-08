@@ -227,6 +227,83 @@
       }
     }
 
+
+    /* ---------------- STATS SLIDE: performance dashboard ---------------- */
+    #stats { background: #050405; justify-content: stretch; align-items: stretch; text-align: left; }
+    #stats .dash { position: relative; z-index: 3; display: grid; grid-template-columns: 34% 1fr; width: 100%; height: 100%; }
+    #stats .dash-photo { position: relative; background: #f1efec; overflow: hidden; }
+    #stats .dash-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; z-index: 1; }
+    #stats .dash-photo::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; z-index: 2;
+      background: linear-gradient(rgba(0,0,0,.6), transparent); }
+    #stats .dash-body {
+      display: flex; flex-direction: column; justify-content: space-between; gap: clamp(6px, 1.4vh, 16px);
+      padding: clamp(66px, 9vh, 92px) clamp(24px, 5vw, 90px) clamp(34px, 5vh, 54px) clamp(24px, 4.5vw, 80px);
+      min-height: 0; overflow-y: auto; scrollbar-width: none;
+      background: radial-gradient(60% 50% at 85% 10%, rgba(255,102,204,.10), transparent 70%), #050405;
+    }
+    #stats .dash-body::-webkit-scrollbar { display: none; }
+    .d-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .d-name { font-size: clamp(30px, 5.4vh, 60px); font-weight: 900; line-height: 1; letter-spacing: .01em; }
+    .d-link {
+      color: #ff66cc; text-decoration: none; font-size: 14px; letter-spacing: .08em; white-space: nowrap;
+      padding: 10px 18px; border: 1px solid #ff66cc; border-radius: 999px; transition: background .25s, color .25s;
+    }
+    .d-link:hover { background: #ff66cc; color: #000; }
+    .d-bio { list-style: none; display: flex; flex-wrap: wrap; gap: 8px clamp(22px, 3.4vw, 54px); padding-bottom: clamp(8px, 1.8vh, 20px); border-bottom: 1px solid rgba(255,255,255,.12); }
+    .d-bio b { display: block; font-size: clamp(14px, 2.2vh, 19px); font-weight: 800; }
+    .d-bio span, .d-cell span, .d-row-head span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #aaa; }
+    .d-big, .d-foot { display: grid; gap: clamp(10px, 1.2vw, 20px); }
+    .d-big { grid-template-columns: 1fr 1fr; }
+    .d-foot { grid-template-columns: repeat(4, 1fr); }
+    .d-cell { position: relative; text-align: center; padding-bottom: 12px; }
+    .d-cell b { display: block; font-size: clamp(30px, 6vh, 64px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .d-foot .d-cell b { font-size: clamp(24px, 4.6vh, 48px); }
+    .d-cell span { display: block; margin-top: 2px; }
+    .d-cell .ul { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #ff66cc; box-shadow: 0 0 14px rgba(255,102,204,.6); transform-origin: 0 50%; }
+    .d-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: clamp(4px, 1vh, 12px); }
+    .d-chart-head h3 { font-size: clamp(16px, 2.4vh, 22px); font-weight: 800; }
+    .d-legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #ccc; }
+    .d-legend .sw { width: 14px; height: 14px; display: inline-block; border-radius: 2px; margin-left: 10px; }
+    .d-legend .sw:first-child { margin-left: 0; }
+    .sw.other, .bar.other { background: #8c8c8c; }
+    .sw.tdtd, .bar.tdtd { background: #ff66cc; box-shadow: 0 0 12px rgba(255,102,204,.55); }
+    .d-row { margin-bottom: clamp(6px, 1.5vh, 16px); }
+    .d-row-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .d-row-head em { font-style: normal; font-size: 13px; color: #aaa; }
+    .d-line { display: flex; align-items: center; gap: 12px; margin-top: clamp(3px, .7vh, 8px); }
+    .d-track { flex: 1; height: clamp(14px, 2.6vh, 28px); }
+    .bar { display: block; height: 100%; min-width: 0; transform-origin: 0 50%; }
+    .d-line b { min-width: 46px; text-align: right; font-size: clamp(18px, 3vh, 30px); font-weight: 900; line-height: 1; }
+    .d-line b.other { color: #fff; }
+    .d-line b.tdtd { color: #ff66cc; }
+
+    @media (max-width: 768px) {
+      #stats .dash { grid-template-columns: 1fr; }
+      #stats .dash-photo { position: absolute; inset: 0; }
+      #stats .dash-photo img { opacity: .13; object-position: 50% 0; }
+      #stats .dash-photo::after { height: 100%; background: linear-gradient(rgba(5,4,5,.2), #050405 70%); }
+      #stats .dash-body { position: relative; z-index: 3; background: transparent; padding: 74px 18px 42px; gap: 8px; }
+      .d-top { align-items: center; }
+      .d-name { font-size: 28px; }
+      .d-link { font-size: 12px; padding: 8px 12px; background: rgba(5,4,5,.85); }
+      .d-bio { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding-bottom: 8px; }
+      .d-bio b { font-size: 14px; }
+      .d-bio span, .d-cell span, .d-row-head span { font-size: 10px; letter-spacing: .12em; }
+      .d-cell b { font-size: 30px; }
+      .d-foot { grid-template-columns: repeat(2, 1fr); row-gap: 8px; }
+      .d-foot .d-cell b { font-size: 26px; }
+      .d-cell { padding-bottom: 8px; }
+      .d-track { height: 12px; }
+      .d-line { margin-top: 3px; }
+      .d-line b { font-size: 17px; min-width: 38px; }
+      .d-row { margin-bottom: 6px; }
+      .d-legend { font-size: 11px; }
+    }
+    @media (max-height: 700px) and (min-width: 769px) {
+      #stats .dash-body { padding-top: 60px; }
+      .d-bio b { font-size: 14px; }
+    }
+
     /* ---------------- PRELOADER ---------------- */
     #preloader {
       position: fixed;
@@ -292,22 +369,49 @@
 
   <!-- STATS -->
   <div class="section slide-left" id="stats">
-    <img src="images/R7A0273.jpg" alt="">
-    <div class="overlay"></div>
-    <div class="section-content">
-      <h2>Stats</h2>
-      <div class="stats-container">
-        <div class="stat">Height: 5'9"</div>
-        <div class="stat">Bust: 34"</div>
-        <div class="stat">Waist: 24"</div>
-        <div class="stat">Hips: 34"</div>
-        <div class="stat">Shoe: 10</div>
-        <div class="stat">Eyes: Brown</div>
-        <div class="stat">Hair: Black</div>
+    <div class="dash">
+      <div class="dash-photo"><img src="images/digitals/01.jpg" alt="Aria Carmona"></div>
+      <div class="dash-body">
+        <div class="d-top">
+          <h2 class="d-name">Aria Carmona</h2>
+          <a class="d-link" href="digitals.html">View Aria&rsquo;s digitals &rarr;</a>
+        </div>
+        <ul class="d-bio">
+          <li><b>18th January 2004</b><span>Born</span></li>
+          <li><b>55 kg</b><span>Weight</span></li>
+          <li><b>1.75 m</b><span>Height</span></li>
+          <li><b>United States</b><span>Country</span></li>
+        </ul>
+        <div class="d-big">
+          <div class="d-cell"><b data-count="151">151</b><span>Total events</span><i class="ul"></i></div>
+          <div class="d-cell"><b data-count="48">48</b><span>Casting appearances</span><i class="ul"></i></div>
+        </div>
+        <div class="d-chart">
+          <div class="d-chart-head"><h3>Data Statistics</h3>
+            <div class="d-legend"><i class="sw other"></i>Other<i class="sw tdtd"></i>With TDTD</div></div>
+          <div class="d-row">
+            <div class="d-row-head"><span>Collections opened</span><em>8</em></div>
+            <div class="d-line"><div class="d-track"><i class="bar other" style="width:0.0%"></i></div><b class="other">0</b></div>
+            <div class="d-line"><div class="d-track"><i class="bar tdtd" style="width:100.0%"></i></div><b class="tdtd">8</b></div>
+          </div>
+          <div class="d-row">
+            <div class="d-row-head"><span>Shows walked</span><em>20</em></div>
+            <div class="d-line"><div class="d-track"><i class="bar other" style="width:10.0%"></i></div><b class="other">2</b></div>
+            <div class="d-line"><div class="d-track"><i class="bar tdtd" style="width:90.0%"></i></div><b class="tdtd">18</b></div>
+          </div>
+          <div class="d-row">
+            <div class="d-row-head"><span>Shows casted</span><em>27</em></div>
+            <div class="d-line"><div class="d-track"><i class="bar other" style="width:7.4%"></i></div><b class="other">2</b></div>
+            <div class="d-line"><div class="d-track"><i class="bar tdtd" style="width:92.6%"></i></div><b class="tdtd">25</b></div>
+          </div>
+        </div>
+        <div class="d-foot">
+          <div class="d-cell"><b data-count="72275">72&nbsp;275</b><span>Average viewership</span><i class="ul"></i></div>
+          <div class="d-cell"><b data-count="37">37</b><span>Photoshoots</span><i class="ul"></i></div>
+          <div class="d-cell"><b data-count="1">1</b><span>Magazine appearances</span><i class="ul"></i></div>
+          <div class="d-cell"><b data-count="0">0</b><span>Models&rsquo; awards</span><i class="ul"></i></div>
+        </div>
       </div>
-
-      <div class="show-box">Debut Show: 2025 MIAMI SWIM WEEK | FUSION</div>
-      <div class="show-box">Most Recent Show: 2026 MILAN FASHION WEEK | RXR</div>
     </div>
   </div>
 
@@ -375,6 +479,27 @@
     let current = 0;
     let isAnimating = false;
 
+    // STATS SLIDE: numbers count up and the bars grow each time the slide opens
+    const fmtNum = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    function playStats() {
+      const root = document.getElementById('stats');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || typeof gsap === 'undefined') return;
+      root.querySelectorAll('[data-count]').forEach((el) => {
+        const to = Number(el.dataset.count), o = { v: 0 };
+        el.textContent = fmtNum(0);
+        gsap.to(o, { v: to, duration: 1.6, delay: 0.5, ease: 'power2.out', onUpdate: () => { el.textContent = fmtNum(o.v); } });
+      });
+      gsap.fromTo(root.querySelectorAll('.bar, .ul'), { scaleX: 0 }, { scaleX: 1, duration: 1.1, delay: 0.55, ease: 'power3.out', stagger: 0.07 });
+    }
+
+    // If a slide's content is taller than the screen it scrolls; only change slides once you hit its edge.
+    function canSlide(target, dir) {
+      const sc = target && target.closest ? target.closest('.dash-body') : null;
+      if (!sc || sc.scrollHeight <= sc.clientHeight + 4) return true;
+      return dir > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4 : sc.scrollTop <= 4;
+    }
+
     function showSection(index) {
       if (isAnimating || index === current || index < 0 || index >= sections.length) return;
 
@@ -387,6 +512,7 @@
       nextSection.style.opacity = "1";
       nextSection.classList.add('active');
       currentSection.classList.remove('active');
+      if (nextSection.id === 'stats') playStats();
 
       setTimeout(() => {
         isAnimating = false;
@@ -404,6 +530,7 @@
       if (now - lastWheel > 200) wheelLocked = false;
       lastWheel = now;
       if (isAnimating || wheelLocked || Math.abs(e.deltaY) < 8) return;
+      if (!canSlide(e.target, e.deltaY > 0 ? 1 : -1)) return;
       wheelLocked = true;
       showSection(e.deltaY > 0 ? current + 1 : current - 1);
     }, { passive: true });
@@ -445,6 +572,7 @@
       const dy = e.changedTouches[0].clientY - touchY;
       touchY = null;
       if (Math.abs(dy) < 50) return;
+      if (!canSlide(e.target, dy < 0 ? 1 : -1)) return;
       showSection(dy < 0 ? current + 1 : current - 1);
     }, { passive: true });
   </script>

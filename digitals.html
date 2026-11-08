@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digitals | Aria Carmona</title>
+  <link rel="stylesheet" href="inner.css" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="nav.css" />
+  <style>
+    /* Digitals page: sizing on the left, photos on the right (same layout idea as the agency site, Aria styling) */
+    .dg{
+      display:grid; grid-template-columns:minmax(300px,400px) 1fr; gap:clamp(30px,5vw,80px); align-items:start;
+      max-width:1360px; margin:0 auto; padding:120px clamp(20px,4vw,60px) 40px;
+      background:radial-gradient(50% 40% at 85% 0%, rgba(255,102,204,.10), transparent 70%);
+    }
+    .dg-info{position:sticky; top:100px}
+    .dg-back{display:inline-block; margin-bottom:24px; font-size:13px; letter-spacing:.18em; color:var(--muted); text-decoration:none; transition:color .25s}
+    .dg-back:hover{color:var(--pink)}
+    .dg-kicker{font-size:13px; letter-spacing:.3em; color:var(--pink)}
+    .dg-info h1{font-size:clamp(40px,5vw,68px); font-weight:900; line-height:1; margin:10px 0 28px}
+    .dg-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px}
+    .dg-stat{background:rgba(255,255,255,.05); border:1px solid rgba(255,102,204,.45); border-radius:12px; padding:12px 14px}
+    .dg-stat span{display:block; font-size:12px; letter-spacing:.16em; color:var(--muted)}
+    .dg-stat b{display:block; margin-top:4px; font-size:19px; font-weight:800; color:var(--pink)}
+    .dg-show{background:rgba(255,255,255,.06); border:1px solid var(--card-line); border-radius:12px; padding:12px 14px; margin-bottom:10px; font-size:14px; line-height:1.4}
+    .dg-show span{display:block; font-size:12px; letter-spacing:.16em; color:var(--muted); margin-bottom:3px}
+    .dg-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+    .dg-btn{display:inline-block; padding:12px 26px; border:1px solid var(--pink); border-radius:999px; color:#fff; text-decoration:none; letter-spacing:.1em; font-size:14px; transition:all .25s}
+    .dg-btn:hover{background:var(--pink); color:#000}
+    .dg-btn.ghost{border-color:var(--card-line)}
+    .dg-gallery{columns:2; column-gap:16px}
+    .dg-gallery button{display:block; width:100%; margin:0 0 16px; padding:0; break-inside:avoid; cursor:zoom-in; background:var(--card); border:1px solid var(--card-line); border-radius:16px; overflow:hidden; transition:border-color .3s, transform .3s}
+    .dg-gallery button:hover{border-color:var(--pink); transform:translateY(-4px)}
+    .dg-gallery img{width:100%; height:auto; display:block}
+    @media (max-width:900px){
+      .dg{grid-template-columns:1fr; padding-top:90px}
+      .dg-info{position:static}
+    }
+    @media (max-width:560px){ .dg-gallery{columns:1} }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="index.html" class="logo"><img src="images/AC-Name2.png" alt="Aria Carmona"></a>
+    <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="news.html">NEWS</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="calendar.html">CALENDAR</a>
+    <a href="contact.html">CONTACT</a>
+    </div>
+  </div>
+
+  <main class="dg">
+    <aside class="dg-info">
+      <a class="dg-back" href="index.html">&larr; BACK TO HOME</a>
+      <p class="dg-kicker">DIGITALS</p>
+      <h1>Aria Carmona</h1>
+      <div class="dg-stats">
+        <div class="dg-stat"><span>HEIGHT</span><b>5'9"</b></div>
+        <div class="dg-stat"><span>BUST</span><b>34"</b></div>
+        <div class="dg-stat"><span>WAIST</span><b>24"</b></div>
+        <div class="dg-stat"><span>HIPS</span><b>34"</b></div>
+        <div class="dg-stat"><span>SHOE</span><b>10</b></div>
+        <div class="dg-stat"><span>EYES</span><b>Brown</b></div>
+        <div class="dg-stat"><span>HAIR</span><b>Black</b></div>
+      </div>
+      <div class="dg-show"><span>DEBUT SHOW</span>2025 MIAMI SWIM WEEK | FUSION</div>
+      <div class="dg-show"><span>MOST RECENT SHOW</span>2026 MILAN FASHION WEEK | RXR</div>
+      <div class="dg-actions">
+        <a class="dg-btn" href="contact.html">BOOK ARIA</a>
+        <a class="dg-btn ghost" href="calendar.html">SEE THE SCHEDULE</a>
+      </div>
+    </aside>
+
+    <section class="dg-gallery" aria-label="Aria's digitals">
+      <button type="button" aria-label="Open photo 1"><img src="images/digitals/01.jpg" alt="Aria Carmona, full length digital" loading="eager"></button>
+      <button type="button" aria-label="Open photo 2"><img src="images/digitals/02.jpg" alt="Aria Carmona, three-quarter digital" loading="lazy"></button>
+      <button type="button" aria-label="Open photo 3"><img src="images/digitals/03.jpg" alt="Aria Carmona, front digital" loading="lazy"></button>
+      <button type="button" aria-label="Open photo 4"><img src="images/digitals/04.jpg" alt="Aria Carmona, profile digital" loading="lazy"></button>
+      <button type="button" aria-label="Open photo 5"><img src="images/digitals/05.jpg" alt="Aria Carmona, movement digital" loading="lazy"></button>
+    </section>
+  </main>
+
+  <div class="footer">© 2026 Aria Carmona. All Rights Reserved.</div>
+
+  <script src="nav.js"></script>
+  <script src="digitals.js"></script>
+  <script data-goatcounter="https://aria1glo.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
