@@ -114,8 +114,8 @@
     .when .big.pk{color:var(--pink)}
     .when .yr{margin-top:12px;font-size:13px;letter-spacing:.22em;color:var(--muted)}
     .stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 34px;max-width:620px}
-    .stats4 .v{font-size:40px;line-height:1;color:var(--pink);font-weight:400;margin-top:12px;overflow-wrap:anywhere}
-    .stats4 .v.sm{font-size:30px}
+    .stats4 .v{font-size:29px;line-height:1.05;color:var(--pink);font-weight:400;margin-top:10px;overflow-wrap:anywhere}
+    .stats4 .v.sm{font-size:25px}
     .side{pointer-events:auto}
     .side .blurb{font-size:17px;line-height:1.45;margin:12px 0 28px;color:#fff}
     .rows{border-top:1px solid var(--line);margin-top:12px}
@@ -181,6 +181,8 @@
     #vizRun path{fill:none;stroke-linecap:round;stroke-linejoin:round}
     #vizRun .tail{stroke:#ffc4ee;stroke-width:5;opacity:.24}
     #vizRun .head{stroke:#fff;stroke-width:6.5}
+    #vizRun .alt.tail{opacity:.2}
+    #vizRun .alt.head{stroke:#ffb3ea;stroke-width:6}
     .msg{
       position:absolute;inset:0;z-index:5;display:none;place-items:center;text-align:center;
       padding:30px;color:var(--muted);font-size:15px;
@@ -204,8 +206,6 @@
     .chip span{display:block;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.08em}
     .chip:hover{opacity:1}
     .chip.on{border-top-color:var(--pink);opacity:1}
-    .chip.plan{border-top:2px dashed rgba(255,255,255,.28)}
-    .chip.plan.on{border-top-color:var(--pink)}
     .chip.on b{color:var(--pink)}
 
     /* countdown: a ruled strip, no card */
@@ -251,7 +251,6 @@
       display:inline-block;margin-left:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:3px 7px 2px;
       border:1px solid var(--pink);color:var(--pink);vertical-align:middle;
     }
-    .badge.plan{border-color:rgba(255,255,255,.4);color:var(--muted)}
     td.thumb{width:110px;padding:6px 12px}
     td.thumb svg{display:block;width:84px;height:56px;overflow:visible}
     td.thumb path{fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -262,7 +261,7 @@
     @media (max-width:1180px){
       .fr-top{grid-template-columns:150px minmax(0,1fr) 330px;gap:24px}
       .big{font-size:60px}
-      .stats4 .v{font-size:32px}
+      .stats4 .v{font-size:26px}
     }
     @media (max-width:980px){
       .viz{padding:92px 16px 20px}
@@ -275,7 +274,7 @@
       .fr-body{position:static;padding:0;order:1;pointer-events:auto}
       .fr-top{grid-template-columns:1fr;gap:26px}
       .big{font-size:56px}
-      .stats4 .v{font-size:30px}
+      .stats4 .v{font-size:25px}
       .stage{position:relative;inset:auto;height:360px;order:2;margin:8px 0}
       .plane{left:50%;top:56%;width:96%;--tilt:48deg}
       .fr-mark{position:static;order:3;margin-top:4px}
@@ -461,7 +460,7 @@
     { date:"2026-11-21", title:"Toronto Fashion Week",         designer:"Toronto Fashion Week",type:"Runway",     loc:"Toronto, Canada",    shape:"canada" },
     { date:"2026-12-19", time:"16:00", title:"Industrial Bushwick", designer:"AriaTheBawse", type:"Runway", loc:"Brooklyn, NY", shape:"new-york",
       blurb:"Aria has a strong record around Bushwick, highlighted by a New York Fashion Week appearance in 2025 during the Embrace The Runway presentation in which she sealed a designers' award for Punk Rock Creations.",
-      schedule:[["Fittings","16:00"],["Rehearsals","17:00"],["Show 1","18:45"],["Show 2","19:45"]] },
+      schedule:[["Fittings","16:00"],["Rehearsals","17:00"],["Show","18:45"]] },
 
     // ---- 2027 (Confirmed = locked in. tentative:true = intended, not locked in yet) ----
     { date:"2027-01-30", title:"Daytona Beach Media Event", designer:"TBA", type:"Media event", loc:"Daytona Beach, FL", shape:"florida" },
@@ -504,7 +503,7 @@
                       not French Guiana).
      ===================================================================== */
   const SHAPES = {
-    "new-york":   { src:"us",    name:"New York",   label:"New York",   sub:"United States", code:"NY" },
+    "new-york":   { src:"us",    name:"New York",   label:"New York",   sub:"United States", code:"NY", scale:0.78 },
     "new-jersey": { src:"us",    name:"New Jersey", label:"New Jersey", sub:"United States", code:"NJ" },
     "florida":    { src:"us",    name:"Florida",    label:"Florida",    sub:"United States", code:"FL" },
     "illinois":   { src:"us",    name:"Illinois",   label:"Illinois",   sub:"United States", code:"IL" },
@@ -640,7 +639,6 @@
     const part = (e.loc.split(",")[1] || "").trim();
     return REGIONS[part] || part || (SHAPES[e.shape] || {}).label || "";
   };
-  const statusOf = e => !isUp(e) ? "Completed" : e.tentative ? "Planned" : "Confirmed";
   const cityTag = e => CITY_TAGS[cityOf(e)] || cityOf(e).slice(0, 3).toUpperCase();
 
   const st = { year: featured.year, id: featured.id };
@@ -766,21 +764,30 @@
     elPin.classList.add("show");
   }
 
-  /* ---------- the glowing streak ---------- */
-  const NS = "http://www.w3.org/2000/svg", RUN_N = 14, runPaths = [];
-  for (let i = 0; i < RUN_N; i++) {
-    const p = document.createElementNS(NS, "path");
-    p.setAttribute("class", i === RUN_N - 1 ? "head" : "tail");
-    elRun.appendChild(p); runPaths.push(p);
-  }
+  /* ---------- the glowing streaks ---------- */
+  /* three streaks lap the outline together. Each is a stack of dashes: longest and faintest at the tail, brightest at the head. */
+  const NS = "http://www.w3.org/2000/svg", RUN_N = 12, RUNNERS = [1, 0.62, 0.62], runs = [];
+  RUNNERS.forEach((size, k) => {
+    const paths = [];
+    for (let i = 0; i < RUN_N; i++) {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("class", (i === RUN_N - 1 ? "head" : "tail") + (k ? " alt" : ""));
+      elRun.appendChild(p); paths.push(p);
+    }
+    runs.push({ paths, size, offset:k / RUNNERS.length });
+  });
   const run = { len:0, on:false, start:0 };
-  const LAP_MS = 8000;           // one lap of the outline
-  function setRun(p) {           // p = how far round the outline the head is (0 to 1)
-    const L = run.len, seg = Math.min(L * 0.24, 300), h = p * L;
-    runPaths.forEach((path, i) => {
-      const li = i === RUN_N - 1 ? 7 : seg * (i + 1) / (RUN_N - 1);
-      path.style.strokeDasharray = `${li} ${Math.max(1, L - li)}`;
-      path.style.strokeDashoffset = li - h;
+  const LAP_MS = 6500;           // one lap of the outline
+  function setRun(p, only) {     // p = how far round the outline the lead streak is (0 to 1)
+    const L = run.len;
+    runs.forEach((r, k) => {
+      if (only !== undefined && k !== only) return;
+      const seg = Math.min(L * 0.2, 260) * r.size, h = ((p + r.offset) % 1) * L;
+      r.paths.forEach((path, i) => {
+        const li = i === RUN_N - 1 ? 7 : seg * (i + 1) / (RUN_N - 1);
+        path.style.strokeDasharray = `${li} ${Math.max(1, L - li)}`;
+        path.style.strokeDashoffset = li - h;
+      });
     });
   }
 
@@ -831,7 +838,8 @@
     setSlab(d);
     // tall shapes (Portugal, Monaco) shrink a little so they stay inside the stage
     const bb = elDraw.getBBox();
-    elPlane.style.setProperty("--fit", bb.width / bb.height < 0.9 ? "0.84" : bb.width / bb.height > 2 ? "1" : "1");
+    const sc = (SHAPES[key] || {}).scale || 1;   // per-shape size tweak, e.g. New York
+    elPlane.style.setProperty("--fit", (bb.width / bb.height < 0.9 ? 0.84 : 1) * sc);
     const len = elDraw.getTotalLength();
     elDraw.style.strokeDasharray = len;
 
@@ -842,16 +850,18 @@
     // the streak travels the longest ring (the mainland)
     const rings = d.split(/(?=M)/), main = rings.reduce((a, b) => (b.length > a.length ? b : a), "");
     elTrack.setAttribute("d", main); run.len = elTrack.getTotalLength();
-    runPaths.forEach(p => p.setAttribute("d", main));
+    runs.forEach(r => r.paths.forEach(p => p.setAttribute("d", main)));
     const single = rings.length === 1, pos = { p:0 };
     setRun(0); elRun.style.opacity = single ? 1 : 0;
+    runs.forEach((r, k) => r.paths.forEach(p => { p.style.visibility = k ? "hidden" : ""; }));
 
     tl = gsap.timeline();
     tl.to(elDraw, { strokeDashoffset:0, duration:2.6, ease:"power2.inOut" }, 0);
-    if (single) tl.to(pos, { p:1, duration:2.6, ease:"power2.inOut", onUpdate:() => setRun(pos.p) }, 0); // head leads the drawing
+    if (single) tl.to(pos, { p:1, duration:2.6, ease:"power2.inOut", onUpdate:() => setRun(pos.p, 0) }, 0); // the lead streak travels with the drawing
     tl.to(elFill, { fillOpacity:0.07, duration:1.2 }, 1.6)
       .add(() => { // outline finished: the streak starts lapping, and the pin drops on the city
         run.start = performance.now(); run.on = true; elRun.style.opacity = 1;
+        runs.forEach(r => r.paths.forEach(p => { p.style.visibility = ""; }));
         if (e) pinTimer = setTimeout(() => showPin(e), 150);
       }, 2.6);
   }
@@ -862,11 +872,11 @@
     if (e.blurb) return e.blurb;
     const up = isUp(e), city = cityOf(e).replace("-", " "), tba = e.designer === "TBA";
     const w = tba ? "" : ` with ${e.designer}`;
-    const lead = !up ? "Aria" : e.tentative ? "Aria plans to" : "Aria is booked to";
-    if (e.type === "Shoot")      return !up ? `Aria shot the ${e.title}${w} in ${city}.` : `${e.tentative ? "Aria plans to take part in" : "Aria is booked for"} the ${e.title}${w}.`;
-    if (e.type === "Media event") return !up ? `Aria attended the ${e.title}${w} in ${city}.` : `${e.tentative ? "Aria plans to attend" : "Aria is booked for"} the ${e.title}${w}.`;
-    if (e.type === "Model call") return up ? `${e.tentative ? "Aria plans to attend" : "Aria is attending"} the ${e.title}${tba ? "" : ` (${e.designer})`} in ${city}.` : `Aria attended the ${e.title} (${e.designer}) in ${city}.`;
-    if (e.type === "Gala")       return up ? `${e.tentative ? "Aria plans to attend" : "Aria is attending"} ${e.title}${tba ? "" : `, hosted by ${e.designer}`}, in ${city}.` : `Aria attended ${e.title}, hosted by ${e.designer}, in ${city}.`;
+    const lead = up ? "Aria is set to" : "Aria";
+    if (e.type === "Shoot")       return up ? `Aria is set to take part in the ${e.title}${w}.` : `Aria shot the ${e.title}${w} in ${city}.`;
+    if (e.type === "Media event") return up ? `Aria is set to attend the ${e.title}${w}.` : `Aria attended the ${e.title}${w} in ${city}.`;
+    if (e.type === "Model call")  return up ? `Aria is set to attend the ${e.title}${tba ? "" : ` (${e.designer})`} in ${city}.` : `Aria attended the ${e.title} (${e.designer}) in ${city}.`;
+    if (e.type === "Gala")        return up ? `Aria is set to attend ${e.title}${tba ? "" : `, hosted by ${e.designer}`}, in ${city}.` : `Aria attended ${e.title}, hosted by ${e.designer}, in ${city}.`;
     const solo = tba || e.designer === e.title;   // no separate designer to name
     if (solo) return up ? `${lead} walk ${e.title} in ${city}.` : `Aria walked ${e.title} in ${city}.`;
     return up ? `${lead} walk for ${e.designer} at ${e.title} in ${city}.` : `Aria walked for ${e.designer} at ${e.title} in ${city}.`;
@@ -893,9 +903,8 @@
     let rows = row("Event", e.title);
     if (e.designer === "TBA") rows += row(e.by || "Designer / show", "To be announced", "soft");
     else if (e.designer !== e.title) rows += row(e.by || "Designer / show", e.designer);
-    rows += row("Date", fmtLong(e));
+    rows += row("Date", fmtLong(e), "hot");
     if (e.schedule && e.schedule.length) rows += e.schedule.map(([a, b]) => row(a, b)).join("");
-    rows += row("Status", statusOf(e), up && !e.tentative ? "hot" : "");
     $("#pRows").innerHTML = rows;
 
     // city name standing up the left edge, with the full country (or state) beside it
@@ -930,7 +939,7 @@
   function renderRail() {
     const list = inYear(st.year);
     $("#rail").innerHTML = list.map((e, i) => {
-      return `<button class="chip ${e.id === st.id ? "on" : ""} ${isUp(e) ? "up" : ""} ${e.tentative ? "plan" : ""}" data-id="${e.id}" aria-label="${esc(e.title)}, ${esc(fmtLong(e))}">
+      return `<button class="chip ${e.id === st.id ? "on" : ""} ${isUp(e) ? "up" : ""}" data-id="${e.id}" aria-label="${esc(e.title)}, ${esc(fmtLong(e))}">
                 <b>${String(i + 1).padStart(2, "0")} ${esc(cityTag(e))}</b><span>${fmtShort(e)}</span></button>`;
     }).join("");
     const on = $("#rail .chip.on");
@@ -944,8 +953,7 @@
     const anyUp = upcoming.length > 0;
     $("#heading").textContent = anyUp ? `Upcoming ${st.year} calendar` : `${st.year} calendar`;
     const base = "The modeling season is underway, view Aria’s schedule below.";
-    $("#subhead").textContent = inYear(st.year).some(e => e.tentative)
-      ? base + " Dashed events are planned and not locked in yet; they can still move or change." : base;
+    $("#subhead").textContent = base;
   }
   function renderStepper() {
     const list = inYear(st.year), i = list.findIndex(e => e.id === st.id);
@@ -977,7 +985,7 @@
       inYear(y).slice().reverse().forEach(e => {
         out.push(`<tr class="event-row" tabindex="0" data-id="${e.id}" data-year="${y}" hidden>
           <td>${esc(fmtLong(e))}</td>
-          <td>${esc(e.title)}${isUp(e) ? `<span class="badge ${e.tentative ? "plan" : ""}">${statusOf(e)}</span>` : ""}</td>
+          <td>${esc(e.title)}</td>
           <td>${esc(e.designer)}</td>
           <td>${esc(e.loc)}</td>
           <td class="thumb"><svg viewBox="0 0 96 64" aria-hidden="true"><path/></svg></td>
