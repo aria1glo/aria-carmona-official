@@ -32,12 +32,10 @@
 
     :root{
       --bg: #050405;
-      --panel: rgba(255,255,255,0.035);
-      --line: rgba(255,255,255,0.09);
-      --muted: #bdb8bf;
+      --frame-bg: #0d0b0d;
+      --line: rgba(255,255,255,0.16);
+      --muted: #a9a4ac;
       --pink: #ff66cc;
-      --pink-soft: rgba(255,102,204,0.18);
-      --pink-dim: rgba(255,102,204,0.22);
     }
 
     *{box-sizing:border-box;margin:0;padding:0}
@@ -64,253 +62,226 @@
     .nav-links a{color:#fff;text-decoration:none;font-size:14px;letter-spacing:.12em;transition:color .25s}
     .nav-links a:hover,.nav-links a.active{color:var(--pink)}
 
-    /* ================= TRACK VISUALISER ================= */
+    /* ================= TOP OF PAGE ================= */
     .viz{
       min-height:100vh;
       padding:104px 28px 28px;
-      display:flex; flex-direction:column; gap:18px;
-      position:relative;
-      background:
-        radial-gradient(60% 55% at 70% 48%, rgba(255,102,204,0.11), transparent 70%),
-        var(--bg);
+      display:flex; flex-direction:column; gap:22px;
+      background:var(--bg);
     }
     .viz-head{
       display:flex; justify-content:space-between; align-items:flex-end;
-      gap:20px; flex-wrap:wrap; max-width:1360px; width:100%; margin:0 auto;
+      gap:20px; flex-wrap:wrap; max-width:1400px; width:100%; margin:0 auto;
     }
-    .viz-head h1{font-size:clamp(28px,4.2vw,52px);font-weight:900;letter-spacing:0.01em;line-height:1}
-    .viz-head p{color:var(--muted);font-size:15px;margin-top:10px;max-width:560px}
-    .tabs{display:flex;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px}
+    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+    .viz-head h1{font-size:clamp(30px,4vw,54px);font-weight:400;line-height:1}
+    .viz-head p{color:var(--muted);font-size:15px;margin-top:12px;max-width:560px}
+    .tabs{display:flex;gap:28px}
     .tabs a{
-      color:var(--muted);text-decoration:none;font-size:14px;
-      padding:8px 16px;border-radius:999px;transition:all .18s ease;
+      color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+      padding-bottom:6px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
     }
-    .tabs a.on, .tabs a:hover{background:var(--pink);color:#000}
+    .tabs a.on, .tabs a:hover{color:#fff;border-bottom-color:var(--pink)}
 
-    .viz-main{
-      flex:1; width:100%; max-width:1360px; margin:0 auto;
-      display:grid; grid-template-columns:minmax(300px,400px) 1fr; gap:28px;
-      align-items:stretch; min-height:520px;
+    /* ================= THE FRAME ================= */
+    .frame{
+      --LW:104px; --RW:92px;
+      position:relative; width:100%; max-width:1400px; margin:0 auto;
+      height:clamp(660px,84vh,860px);
+    }
+    .frame-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+    .frame-line path{fill:var(--frame-bg);stroke:var(--pink);stroke-width:2;stroke-linejoin:round}
+
+    /* the event name, standing up along the left edge */
+    .vname{
+      position:absolute; left:0; top:0; width:var(--LW); z-index:3;
+      display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:14px;
+    }
+    .vname span{
+      writing-mode:vertical-rl; transform:rotate(180deg);
+      font-size:84px; line-height:1; letter-spacing:.01em; text-transform:uppercase; white-space:nowrap;
+      color:#fff;
+    }
+    .vname b{
+      font-weight:400;font-size:12px;letter-spacing:.14em;background:var(--pink);color:#050405;
+      padding:4px 7px 3px;
     }
 
-    /* details panel */
-    .panel{
-      border:1px solid var(--pink-soft); border-radius:14px;
-      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-      padding:24px; display:flex; flex-direction:column; gap:16px;
-      box-shadow:0 30px 60px rgba(0,0,0,0.55);
+    .fr-body{
+      position:absolute; inset:0; z-index:3; pointer-events:none;
+      padding:38px 44px 0 calc(var(--LW) + 40px);
     }
-    .p-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px}
-    .p-status{
-      font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
-    }
-    .p-status.up{border-color:var(--pink);color:var(--pink)}
-    .p-date{display:flex;align-items:baseline;gap:12px;line-height:.9}
-    .p-day{font-size:84px;color:var(--pink);font-weight:900}
-    .p-month{font-size:30px}
-    .p-year{font-size:16px;color:var(--muted);margin-left:auto}
-    .p-title{font-size:22px;font-weight:900;line-height:1.15}
-    .p-blurb{color:var(--muted);font-size:14px;line-height:1.55}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-    .stat.wide{grid-column:1 / -1}
-    .stat .k{font-size:12px;color:var(--muted)}
-    .stat .v{font-weight:800;color:var(--pink);font-size:14px;margin-top:5px;overflow-wrap:anywhere}
-    .sched{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
-    .sched h3{font-size:12px;color:var(--muted);font-weight:400}
-    .sched-item{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13px}
-    .sched-item span:last-child{color:var(--pink)}
+    .fr-top{display:grid;grid-template-columns:200px minmax(0,1fr) 400px;gap:36px;align-items:start}
+    .lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+    .big{font-size:76px;line-height:.95;font-weight:400;margin-top:10px}
+    .when .big.pk{color:var(--pink)}
+    .when .yr{margin-top:12px;font-size:13px;letter-spacing:.22em;color:var(--muted)}
+    .stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 34px;max-width:620px}
+    .stats4 .v{font-size:40px;line-height:1;color:var(--pink);font-weight:400;margin-top:12px;overflow-wrap:anywhere}
+    .stats4 .v.sm{font-size:30px}
+    .side{pointer-events:auto}
+    .side .blurb{font-size:17px;line-height:1.45;margin:12px 0 28px;color:#fff}
+    .rows{border-top:1px solid var(--line);margin-top:12px}
+    .rows > div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+    .rows .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .rows .val{font-size:17px;line-height:1.25}
+    .rows .hot .val,.rows .hot .k{color:var(--pink)}
 
-    /* the outline stage */
-    .stage{
-      position:relative; border-radius:14px; overflow:hidden;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,0.012);
-      min-height:460px;
+    .fr-mark{position:absolute;left:calc(var(--LW) + 40px);bottom:30px;width:34px;height:auto;z-index:3;opacity:.9}
+
+    /* previous / next, tucked into the cut-out corner */
+    .stepper{position:absolute;right:0;bottom:0;z-index:4;width:72px;display:flex;flex-direction:column;gap:14px}
+    .stepper button{
+      width:72px;height:72px;border-radius:10px;background:var(--pink);color:#050405;
+      display:grid;place-items:center;transition:opacity .2s,transform .2s;
     }
-    .stage::before{ /* soften the grid toward the edges */
-      content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
-      background:radial-gradient(70% 70% at 50% 50%, transparent 30%, var(--bg) 100%);
-    }
-    /* ---- the 3D stage: a tilted plane under a perspective camera ---- */
+    .stepper button:hover:not(:disabled){opacity:.82}
+    .stepper button:disabled{opacity:.28;cursor:default}
+    .stepper svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+    /* ---- the map: a flat shape standing on a tilted plane under a perspective camera ---- */
+    .stage{position:absolute;inset:0;z-index:1;overflow:hidden}
     .scene{position:absolute;inset:0;z-index:2;perspective:1300px;perspective-origin:50% 30%}
     .plane{
-      --tilt:54deg; --yaw:-14deg;
-      position:absolute; left:50%; top:51%; width:min(94%,980px); aspect-ratio:4/3;
+      --tilt:56deg; --yaw:-14deg;
+      position:absolute; left:calc(50% + 30px); top:63%; width:min(78%,900px); aspect-ratio:4/3;
       transform-style:preserve-3d;
       transform:translate(-50%,-50%) scale(var(--fit,1)) rotateX(var(--tilt)) rotateZ(var(--yaw));
       transition:transform .4s ease-out;
     }
-    .plane::before{ /* soft pink glow on the ground under the shape */
-      content:""; position:absolute; inset:6%; transform:translateZ(-34px);
-      background:radial-gradient(closest-side, rgba(255,102,204,.30), transparent 100%); filter:blur(26px);
-    }
-    .floor{ /* grid that lies flat on the plane, fading out toward the edges */
-      position:absolute; inset:-55%; transform:translateZ(-30px);
-      background:
-        linear-gradient(var(--line) 1px, transparent 1px) 0 0/56px 56px,
-        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/56px 56px;
-      -webkit-mask-image:radial-gradient(closest-side, #000 30%, transparent 100%);
-              mask-image:radial-gradient(closest-side, #000 30%, transparent 100%);
+    .plane::before{ /* soft pink light on the ground under the shape */
+      content:""; position:absolute; inset:8%; transform:translateZ(-34px);
+      background:radial-gradient(closest-side, rgba(255,102,204,.22), transparent 100%); filter:blur(30px);
     }
     .slab{position:absolute;inset:0;transform-style:preserve-3d}
     .slab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-    .slab path{fill:#14090f;fill-rule:evenodd;stroke:rgba(255,102,204,.28);stroke-width:1.5;stroke-linejoin:round}
+    .slab path{fill:rgba(255,102,204,.025);fill-rule:evenodd;stroke:rgba(255,102,204,.55);stroke-width:1.4;stroke-linejoin:round}
     .plane > svg.map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-    /* the pin: a dot on the map, a stem standing up from it, and a label that faces the camera */
     .pin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
     .pin[hidden]{display:none}
-    .pin-dot,.pin-pulse{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%}
-    .pin-dot{background:#fff;box-shadow:0 0 0 5px rgba(255,102,204,.5),0 0 24px 8px var(--pink);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-    .pin-pulse{border:2px solid var(--pink);opacity:0}
+    .pin-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--pink);
+      box-shadow:0 0 0 3px #050405;transform:scale(0);transition:transform .35s ease}
     .pin.show .pin-dot{transform:scale(1)}
-    .pin.show .pin-pulse{animation:pinPulse 2.2s ease-out .5s infinite}
-    @keyframes pinPulse{from{transform:scale(1);opacity:.9}to{transform:scale(4.6);opacity:0}}
     .pin-up{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;
       transform:rotateZ(calc(var(--yaw) * -1)) rotateX(-90deg)}
-    .pin-stem{position:absolute;left:-1px;bottom:0;width:2px;height:0;transform-origin:50% 100%;
-      background:linear-gradient(to top, var(--pink), rgba(255,255,255,.9));box-shadow:0 0 14px var(--pink);
-      transition:height .6s cubic-bezier(.2,.8,.2,1) .15s}
-    .pin.show .pin-stem{height:var(--stem,96px)}
-    .pin-card{position:absolute;left:0;bottom:var(--stem,96px);transform-origin:50% 100%;
-      transform:translateX(-50%) rotateX(calc(90deg - var(--tilt)));opacity:0;transition:opacity .4s ease .6s}
+    .pin-stem{position:absolute;left:-.5px;bottom:0;width:1px;height:0;transform-origin:50% 100%;background:rgba(255,255,255,.75);
+      transition:height .55s cubic-bezier(.2,.8,.2,1) .1s}
+    .pin.show .pin-stem{height:var(--stem,110px)}
+    .pin-card{position:absolute;left:0;bottom:var(--stem,110px);transform-origin:50% 100%;
+      transform:translateX(-50%) rotateX(calc(90deg - var(--tilt)));opacity:0;transition:opacity .35s ease .5s}
     .pin.show .pin-card{opacity:1}
-    .pin-card div{
-      white-space:nowrap; padding:9px 16px 10px; background:rgba(5,4,5,.88);
-      border:1px solid var(--pink); border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.55), 0 0 22px rgba(255,102,204,.35);
-      text-align:center; margin-bottom:8px;
-    }
-    .pin-card b{display:block;font-size:20px;letter-spacing:.06em;font-weight:400}
-    .pin-card i{display:block;font-style:normal;font-size:12px;color:var(--pink);letter-spacing:.14em;margin-top:2px}
+    .pin-card div{white-space:nowrap;text-align:center;padding-bottom:8px}
+    .pin-card b{display:block;font-size:14px;letter-spacing:.22em;font-weight:400;text-transform:uppercase}
+    .pin-card i{display:block;font-style:normal;font-size:12px;color:var(--pink);letter-spacing:.2em;margin-top:3px;text-transform:uppercase}
     #vizFill{fill:var(--pink);fill-opacity:0;stroke:none;fill-rule:evenodd}
     #vizBase{fill:none;stroke:rgba(255,255,255,0.14);stroke-width:2;stroke-linejoin:round}
     #vizDraw{
       fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;
-      filter:drop-shadow(0 0 7px rgba(255,102,204,0.7));
+      filter:drop-shadow(0 0 6px rgba(255,102,204,0.6));
     }
-    #vizDot{fill:#fff;filter:drop-shadow(0 0 9px var(--pink)) drop-shadow(0 0 3px #fff);opacity:0}
-    .place{
-      position:absolute; left:26px; bottom:14px; z-index:1; pointer-events:none;
-      font-family:"Vogue",serif; font-size:clamp(40px,6vw,84px); letter-spacing:.05em; line-height:1;
-      color:rgba(255,255,255,0.78); text-shadow:0 6px 30px rgba(0,0,0,0.7);
-    }
-    .place small{
-      display:block; font-family:"Vogue",serif; font-size:13px; color:var(--muted);
-      margin:0 0 6px 4px; text-shadow:none;
-    }
-    .stepper{position:absolute;right:16px;bottom:16px;z-index:4;display:flex;gap:8px}
-    .stepper button{
-      width:44px;height:44px;border-radius:50%;border:1px solid var(--pink-dim);
-      display:grid;place-items:center;transition:all .18s ease;background:rgba(5,4,5,0.6);
-    }
-    .stepper button:hover:not(:disabled){background:var(--pink);color:#000;border-color:var(--pink)}
-    .stepper button:disabled{opacity:.3;cursor:default}
-    .stepper svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+    #vizDot{fill:#fff;opacity:0}
     .msg{
       position:absolute;inset:0;z-index:5;display:none;place-items:center;text-align:center;
       padding:30px;color:var(--muted);font-size:15px;
     }
     .msg.show{display:grid}
 
-    /* rail: the season at a glance */
-    .rail-wrap{max-width:1360px;width:100%;margin:0 auto;display:flex;gap:14px;align-items:center}
-    .years{display:flex;gap:6px;flex:0 0 auto}
+    /* ================= SEASON STRIP ================= */
+    .rail-wrap{max-width:1400px;width:100%;margin:0 auto;display:flex;gap:28px;align-items:flex-end}
+    .years{display:flex;gap:22px;flex:0 0 auto;padding-bottom:12px}
     .years button{
-      font-size:15px;font-weight:900;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
-      color:var(--muted);transition:all .18s ease;
+      font-size:22px;color:var(--muted);padding-bottom:4px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
     }
-    .years button.on{background:var(--pink);border-color:var(--pink);color:#000}
-    .rail{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scrollbar-width:thin;scrollbar-color:var(--pink-dim) transparent;flex:1;min-width:0}
+    .years button:hover{color:#fff}
+    .years button.on{color:#fff;border-bottom-color:var(--pink)}
+    .rail{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--pink) transparent;flex:1;min-width:0;border-bottom:1px solid var(--line)}
     .chip{
-      flex:0 0 auto;min-width:74px;padding:9px 12px;border-radius:10px;
-      border:1px solid var(--line);background:var(--panel);text-align:left;transition:all .18s ease;
+      flex:0 0 auto;min-width:88px;padding:12px 16px 12px 0;margin-right:16px;text-align:left;
+      border-top:2px solid transparent;transition:border-color .2s,opacity .2s;opacity:.62;
     }
-    .chip b{display:block;font-size:15px}
-    .chip span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-    .chip:hover{border-color:var(--pink-dim)}
-    .chip.on{border-color:var(--pink);background:var(--pink-soft)}
+    .chip b{display:block;font-size:14px;font-weight:400;letter-spacing:.08em}
+    .chip span{display:block;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.08em}
+    .chip:hover{opacity:1}
+    .chip.on{border-top-color:var(--pink);opacity:1}
     .chip.on b{color:var(--pink)}
-    .chip.up span{color:var(--pink)}
 
-    /* countdown: a pink-outlined panel with its own tiles */
+    /* countdown: a ruled strip, no card */
     .next-bar{
-      position:relative; max-width:1360px; width:100%; margin:6px auto 0; display:none;
-      align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-      padding:18px 24px 18px 30px; border:1px solid var(--pink); border-radius:16px; overflow:hidden;
-      background:linear-gradient(90deg, rgba(255,102,204,.16), rgba(255,102,204,.04) 55%, rgba(255,102,204,.10));
-      box-shadow:0 0 0 1px rgba(255,102,204,.10), 0 0 36px rgba(255,102,204,.20);
+      max-width:1400px; width:100%; margin:6px auto 0; display:none;
+      align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap;
+      padding:26px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
     }
     .next-bar.show{display:flex}
-    .next-bar::before{ /* the pink bar down the left edge */
-      content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--pink); box-shadow:0 0 18px var(--pink);
-    }
-    .next-info{display:grid;gap:4px;min-width:0}
-    .next-kicker{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--pink)}
-    .next-kicker i{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:livePulse 2s ease-out infinite}
-    @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(255,102,204,.7)}100%{box-shadow:0 0 0 10px rgba(255,102,204,0)}}
-    .next-title{font-size:clamp(20px,2.4vw,28px);font-weight:900;line-height:1.1}
+    .next-info{display:grid;gap:6px;min-width:0}
+    .next-kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink)}
+    .next-title{font-size:clamp(22px,2.6vw,34px);font-weight:400;line-height:1.1}
     .next-meta{font-size:14px;color:var(--muted)}
-    .cd{display:flex;align-items:center;gap:8px}
-    .cd .u{min-width:76px;padding:12px 10px 10px;text-align:center;border:1px solid rgba(255,102,204,.5);border-radius:12px;background:rgba(5,4,5,.65)}
-    .cd .u b{display:block;font-size:38px;line-height:1;color:#fff;font-weight:900;font-variant-numeric:tabular-nums}
-    .cd .u span{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
-    .cd .sep{font-size:30px;color:var(--pink);line-height:1;padding-bottom:18px}
+    .cd{display:flex;align-items:flex-end;gap:34px}
+    .cd .u b{display:block;font-size:54px;line-height:.9;color:#fff;font-weight:400;font-variant-numeric:tabular-nums}
+    .cd .u span{display:block;margin-top:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+    .cd .sep{display:none}
 
     /* ================= CALENDAR LIST ================= */
-    .list-wrap{max-width:1360px;margin:30px auto 90px;padding:0 28px}
-    .list-title{color:var(--pink);font-size:22px;font-weight:900;margin-bottom:6px}
-    .list-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .list-wrap{max-width:1400px;margin:44px auto 90px;padding:0 28px}
+    .list-title{font-size:clamp(26px,3vw,38px);font-weight:400;margin-bottom:8px}
+    .list-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
     .table-scroll{overflow-x:auto}
     table{width:100%;border-collapse:collapse;min-width:720px}
-    thead th{text-align:left;font-size:13px;color:var(--muted);font-weight:400;padding:10px 12px;border-bottom:1px solid var(--line)}
-    tbody td{padding:12px;vertical-align:middle;font-size:15px;border-bottom:1px solid rgba(255,255,255,0.04)}
-    tr.year-row td{padding:14px 0 0;border:0}
+    thead th{text-align:left;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:400;padding:10px 12px;border-bottom:1px solid var(--line)}
+    tbody td{padding:14px 12px;vertical-align:middle;font-size:16px;border-bottom:1px solid rgba(255,255,255,0.08);transition:color .2s}
+    tr.year-row td{padding:22px 0 0;border:0}
     .year-toggle{
       width:100%;display:flex;align-items:center;gap:14px;text-align:left;
-      padding:18px 12px;border-bottom:1px solid var(--line);color:var(--pink);
-      font-size:22px;font-weight:900;transition:background .18s ease;
+      padding:14px 12px;border-bottom:1px solid var(--line);color:#fff;
+      font-size:26px;transition:color .2s;
     }
-    .year-toggle:hover{background:rgba(255,102,204,0.08)}
-    .year-toggle .count{font-size:13px;font-weight:400;color:var(--muted);margin-left:auto}
-    .year-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s ease;flex:0 0 auto}
+    .year-toggle:hover{color:var(--pink)}
+    .year-toggle .count{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-left:auto}
+    .year-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;transition:transform .25s ease;flex:0 0 auto}
     .year-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
     tr.event-row[hidden]{display:none}
-    tr.event-row{cursor:pointer;transition:background .18s ease,color .18s ease}
-    tr.event-row td:first-child{border-radius:10px 0 0 10px}
-    tr.event-row td:last-child{border-radius:0 10px 10px 0}
-    tr.event-row.on{background:rgba(255,102,204,0.10)}
-    /* hovering (or keyboard-focusing) an event paints the whole bar pink */
-    tr.event-row:hover, tr.event-row:focus-visible{background:var(--pink);color:#050405;outline:none}
-    tr.event-row:hover td.thumb path, tr.event-row:focus-visible td.thumb path{stroke:#050405;filter:none}
-    tr.event-row:hover .badge, tr.event-row:focus-visible .badge{border-color:#050405;color:#050405}
+    tr.event-row{cursor:pointer}
+    tr.event-row.on td:nth-child(2){color:var(--pink)}
+    tr.event-row:hover td, tr.event-row:focus-visible td{color:var(--pink)}
+    tr.event-row:focus-visible{outline:none}
     .badge{
-      display:inline-block;margin-left:8px;font-size:11px;padding:2px 8px;border-radius:999px;
+      display:inline-block;margin-left:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:3px 7px 2px;
       border:1px solid var(--pink);color:var(--pink);vertical-align:middle;
     }
     td.thumb{width:110px;padding:6px 12px}
     td.thumb svg{display:block;width:84px;height:56px;overflow:visible}
-    td.thumb path{fill:none;stroke:var(--pink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,102,204,0.55))}
+    td.thumb path{fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 
     footer{text-align:center;padding:28px;color:var(--muted)}
 
     /* ================= RESPONSIVE ================= */
+    @media (max-width:1180px){
+      .fr-top{grid-template-columns:150px minmax(0,1fr) 330px;gap:24px}
+      .big{font-size:60px}
+      .stats4 .v{font-size:32px}
+    }
     @media (max-width:980px){
       .viz{padding:92px 16px 20px}
-      .viz-main{grid-template-columns:1fr;min-height:0}
-      .stage{order:-1;min-height:380px}
-      .p-day{font-size:64px}
-      .rail-wrap{flex-direction:column;align-items:stretch}
+      .frame{height:auto;display:flex;flex-direction:column;border:2px solid var(--pink);border-radius:22px;background:var(--frame-bg);padding:24px 20px 20px}
+      .frame-line{display:none}
+      .vname{position:static;width:auto;flex-direction:row-reverse;justify-content:flex-end;align-items:center;order:0;margin-bottom:6px}
+      .vname span{writing-mode:horizontal-tb;transform:none;font-size:clamp(34px,9vw,56px)}
+      .fr-body{position:static;padding:0;order:1;pointer-events:auto}
+      .fr-top{grid-template-columns:1fr;gap:26px}
+      .big{font-size:56px}
+      .stats4 .v{font-size:30px}
+      .stage{position:relative;inset:auto;height:360px;order:2;margin:8px 0}
+      .plane{left:50%;top:56%;width:96%;--tilt:48deg}
+      .fr-mark{position:static;order:3;margin-top:4px}
+      .stepper{position:static;width:auto;flex-direction:row;order:4;align-self:flex-end;margin-top:-44px}
+      .stepper button{width:52px;height:52px}
+      .rail-wrap{flex-direction:column;align-items:stretch;gap:10px}
       .list-wrap{padding:0 14px}
     }
     @media (max-width:768px){
-      .place{font-size:clamp(30px,10vw,48px);max-width:calc(100% - 110px);left:18px}
-      .next-bar{padding:16px 14px 16px 22px}
-      .cd{width:100%;gap:4px}
-      .cd .u{flex:1;min-width:0;padding:10px 4px 8px}
-      .cd .u b{font-size:28px}
-      .cd .sep{font-size:22px;padding-bottom:16px}
-      .plane{--tilt:46deg;--yaw:-8deg;width:94%;top:54%}
-      .pin-card b{font-size:16px}
+      .cd{gap:20px;width:100%}
+      .cd .u b{font-size:38px}
+      .pin-card b{font-size:12px}
       thead th, tbody td{font-size:12px;padding:8px 6px}
       td.thumb{width:80px}
       td.thumb svg{width:60px;height:40px}
@@ -318,7 +289,6 @@
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       .plane,.pin-dot,.pin-stem,.pin-card{transition:none}
-      .pin.show .pin-pulse{animation:none}
     }
   </style>
   <link rel="stylesheet" href="nav.css" />
@@ -339,57 +309,64 @@
   <section class="viz" id="track-vis">
     <div class="viz-head">
       <div>
+        <div class="eyebrow">Calendar</div>
         <h1 id="heading">Calendar</h1>
         <p id="subhead">The modeling season is underway, view Aria’s schedule below.</p>
       </div>
       <div class="tabs">
-        <a href="#track-vis" class="on">Map visualiser</a>
-        <a href="#calendar-list">Calendar list</a>
+        <a href="#track-vis" class="on">Map</a>
+        <a href="#calendar-list">All events</a>
       </div>
     </div>
 
-    <div class="viz-main">
-      <aside class="panel" id="panel" aria-live="polite">
-        <div class="p-meta">
-          <span id="pCount" class="a"></span>
-          <span id="pStatus" class="p-status a"></span>
-        </div>
-        <div class="p-date a">
-          <span class="p-day" id="pDay"></span>
-          <span class="p-month" id="pMonth"></span>
-          <span class="p-year" id="pYear"></span>
-        </div>
-        <div class="p-title a" id="pTitle"></div>
-        <div class="p-blurb a" id="pBlurb"></div>
-        <div class="stats a" id="pStats"></div>
-        <div class="sched a" id="pSched"></div>
-      </aside>
+    <div class="frame" id="frame" aria-live="polite">
+      <svg class="frame-line" id="frameSvg" aria-hidden="true"><path id="framePath"/></svg>
 
       <div class="stage" id="stage">
         <div class="scene" id="scene">
           <div class="plane" id="plane">
-            <div class="floor"></div>
             <div class="slab" id="slab" aria-hidden="true"></div>
             <svg class="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Outline of the event location">
               <path id="vizFill" />
               <path id="vizBase" />
               <path id="vizDraw" />
               <path id="vizTrack" fill="none" stroke="none" />
-              <circle id="vizDot" r="7" cx="0" cy="0" />
+              <circle id="vizDot" r="6" cx="0" cy="0" />
             </svg>
             <div class="pin" id="pin" hidden>
-              <span class="pin-pulse"></span><span class="pin-dot"></span>
+              <span class="pin-dot"></span>
               <div class="pin-up"><span class="pin-stem"></span>
                 <div class="pin-card"><div><b id="pinCity"></b><i id="pinDate"></i></div></div></div>
             </div>
           </div>
         </div>
-        <div class="place" id="place"></div>
-        <div class="stepper">
-          <button id="prev" aria-label="Previous event"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button id="next" aria-label="Next event"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
         <div class="msg" id="msg"></div>
+      </div>
+
+      <div class="vname" id="vname"><span id="vnameText"></span><b id="vcode"></b></div>
+
+      <div class="fr-body" id="panel">
+        <div class="fr-top">
+          <div class="when a">
+            <div class="lbl">When</div>
+            <div class="big pk" id="pDay"></div>
+            <div class="big" id="pMonth"></div>
+            <div class="yr" id="pYear"></div>
+          </div>
+          <div class="stats4 a" id="pStats"></div>
+          <aside class="side a">
+            <div class="lbl" id="pAt"></div>
+            <p class="blurb" id="pBlurb"></p>
+            <div class="lbl">Details</div>
+            <div class="rows" id="pRows"></div>
+          </aside>
+        </div>
+      </div>
+
+      <img class="fr-mark" src="favicon.png" alt="" width="34" height="34">
+      <div class="stepper">
+        <button id="prev" aria-label="Previous event"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="next" aria-label="Next event"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
 
@@ -400,7 +377,7 @@
 
     <div class="next-bar" id="nextBar" role="timer" aria-label="Countdown to the next event">
       <div class="next-info">
-        <div class="next-kicker"><i></i>Next up</div>
+        <div class="next-kicker">Next up</div>
         <div class="next-title" id="nextTitle"></div>
         <div class="next-meta" id="nextMeta"></div>
       </div>
@@ -466,14 +443,14 @@
     { date:"2026-03-06", title:"Paris Fashion Week Model Call",   designer:"Revive",              type:"Model call", loc:"Paris, FRA",         shape:"france" },
     { date:"2026-03-16", title:"HOTW Midtown Fashion Show",       designer:"Dana Fashion Designs",type:"Runway",     loc:"New York, NY",       shape:"new-york" },
     { date:"2026-05-22", title:"Smoke The Runway",                designer:"Aria The Bawse",      type:"Runway",     loc:"Newark, NJ",         shape:"new-jersey" },
-    { date:"2026-05-31", title:"Miami Swim Week",                 designer:"Luxe Style",          type:"Runway",     loc:"Miami, FL",          shape:"florida" },
-    { date:"2026-06-01", title:"Miami Swim Week Campaign Shoot",  designer:"Desire Bikini",       type:"Shoot",      loc:"Miami, FL",          shape:"florida" },
+    { date:"2026-05-31", title:"Miami Swim Week",                 designer:"Luxe Style",          type:"Runway",     loc:"Miami, FL",          shape:"florida", blurb:"Aria opened the show for Kween Kloset at Miami Swim Week 2026." },
+    { date:"2026-06-01", title:"Miami Swim Week Campaign Shoot",  designer:"Desire Bikini",       type:"Shoot",      loc:"Miami, FL",          shape:"florida", blurb:"Aria shot the Desiree Bikini International campaign the day after the show, photographed by Darryl Reese." },
     { date:"2026-08-27", title:"NYFW Prelude: Partake Show",      designer:"Comatose",            type:"Runway",     loc:"New York, NY",       shape:"new-york" },
     { date:"2026-09-09", title:"NYFW: American Dream 250",        designer:"Nicole B",            type:"Runway",     loc:"East Rutherford, NJ",shape:"new-jersey" },
     { date:"2026-09-09", title:"New York Fashion Week: Porsche-Caricom", designer:"Valda",        type:"Runway",     loc:"New York, NY",       shape:"new-york" },
-    { date:"2026-09-13", title:"New York Fashion Week: Rebel World", designer:"Club Jelena",      type:"Runway",     loc:"New York, NY",       shape:"new-york" },
+    { date:"2026-09-13", title:"New York Fashion Week: Rebel World", designer:"Club Jelena",      type:"Runway",     loc:"New York, NY",       shape:"new-york", blurb:"Aria presented Club Jelena at the Rebel Agency presentation during New York Fashion Week S/S27." },
     { date:"2026-09-16", title:"Portugal Marketing & Media Shoot", designer:"Almost Famous",     type:"Shoot",      loc:"Lisbon, Portugal",   shape:"portugal" },
-    { date:"2026-09-18", title:"Milan Fashion Week: RXR",         designer:"Tommy Hilfiger",      type:"Runway",     loc:"Milan, ITA",         shape:"italy" },
+    { date:"2026-09-18", title:"Milan Fashion Week: RXR",         designer:"Royal Cromwell",      type:"Runway",     loc:"Milan, ITA",         shape:"italy", blurb:"Aria opened the RX Runway presentation at Milan Fashion Week S/S27, her second trip to Europe." },
     { date:"2026-09-20", title:"Monaco Marketing & Media Shoot",  designer:"Windsor",             type:"Shoot",      loc:"Monte-Carlo, MON",   shape:"monaco" },
     { date:"2026-11-21", title:"Toronto Fashion Week",         designer:"Toronto Fashion Week",type:"Runway",     loc:"Toronto, Canada",    shape:"canada" }
   ];
@@ -751,32 +728,62 @@
   }
 
   /* ---------- details panel ---------- */
+  /* short summary line: uses the event's own  blurb  if it has one, otherwise builds one from its details */
+  function summary(e) {
+    if (e.blurb) return e.blurb;
+    const up = isUp(e), city = cityOf(e).replace("-", " ");
+    if (e.type === "Shoot")      return up ? `Aria is booked for the ${e.title} with ${e.designer} in ${city}.` : `Aria shot the ${e.title} with ${e.designer} in ${city}.`;
+    if (e.type === "Model call") return up ? `Aria is attending the ${e.title} (${e.designer}) in ${city}.` : `Aria attended the ${e.title} (${e.designer}) in ${city}.`;
+    if (e.type === "Gala")       return up ? `Aria is attending ${e.title}, hosted by ${e.designer}, in ${city}.` : `Aria attended ${e.title}, hosted by ${e.designer}, in ${city}.`;
+    const same = e.designer === e.title;   // e.g. a fashion week that is its own host
+    if (same) return up ? `Aria is booked to walk ${e.title} in ${city}.` : `Aria walked ${e.title} in ${city}.`;
+    return up ? `Aria is booked to walk for ${e.designer} at ${e.title} in ${city}.` : `Aria walked for ${e.designer} at ${e.title} in ${city}.`;
+  }
+
   function renderPanel(e) {
     const shape = SHAPES[e.shape] || {};
     const list = inYear(e.year);
-    const up = isUp(e);
-    $("#pCount").textContent = `Event ${list.indexOf(e) + 1} of ${list.length} in ${e.year}`;
-    const s = $("#pStatus");
-    s.textContent = up ? "Upcoming" : "Completed";
-    s.classList.toggle("up", up);
-    $("#pDay").textContent = e.day;
-    $("#pMonth").textContent = MONTHS[e.month];
+    const up = isUp(e), pad = n => String(n).padStart(2, "0");
+    $("#pDay").textContent = pad(e.day);
+    $("#pMonth").textContent = SHORT[e.month].toUpperCase();
     $("#pYear").textContent = e.year;
-    $("#pTitle").textContent = e.title;
-    $("#pBlurb").textContent = e.blurb || "";
-    $("#pBlurb").style.display = e.blurb ? "" : "none";
 
-    const cell = (k, v, cls = "") => `<div class="stat ${cls}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`;
-    $("#pStats").innerHTML = cell("Type", e.type) + cell("Location", e.loc)
-      + cell("Agency", e.agency, "wide") + cell("Designer / show", e.designer, "wide");
+    const cell = (k, v, cls = "") => `<div><div class="lbl">${esc(k)}</div><div class="v ${cls}">${esc(v)}</div></div>`;
+    $("#pStats").innerHTML = cell("Type", e.type)
+      + cell("Location", shape.label || e.loc, (shape.label || e.loc).length > 11 ? "sm" : "")
+      + cell("Agency", e.agency, e.agency.length > 11 ? "sm" : "")
+      + cell("Event", `${pad(list.indexOf(e) + 1)} / ${pad(list.length)}`);
 
-    const sc = $("#pSched");
-    if (e.schedule && e.schedule.length) {
-      sc.style.display = "";
-      sc.innerHTML = `<h3>Schedule</h3>` + e.schedule.map(([a, b]) => `<div class="sched-item"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("");
-    } else { sc.style.display = "none"; sc.innerHTML = ""; }
+    $("#pAt").textContent = `Aria at ${cityOf(e).replace("-", " ")}`;
+    $("#pBlurb").textContent = summary(e);
 
-    $("#place").innerHTML = `${shape.sub ? `<small>${esc(shape.sub)}</small>` : ""}${esc(shape.label || e.loc)}`;
+    const row = (k, v, cls = "") => `<div class="${cls}"><span class="k">${esc(k)}</span><span class="val">${esc(v)}</span></div>`;
+    let rows = row("Event", e.title) + (e.designer !== e.title ? row("Designer / show", e.designer) : "") + row("Date", fmtLong(e));
+    if (e.schedule && e.schedule.length) rows += e.schedule.map(([a, b]) => row(a, b)).join("");
+    rows += row("Status", up ? "Upcoming" : "Completed", up ? "hot" : "");
+    $("#pRows").innerHTML = rows;
+
+    // event name standing up the left edge, sized to fit
+    const name = (cityOf(e) || e.loc).replace("-", " ");
+    const vt = $("#vnameText");
+    vt.textContent = name;
+    $("#vcode").textContent = shape.code || "";
+    $("#vcode").style.display = shape.code ? "" : "none";
+    const room = Math.max(200, $("#frame").clientHeight * 0.56 - 90);
+    vt.style.fontSize = $("#frame").clientWidth < 981 ? "" : Math.max(34, Math.min(84, room / (name.length * 0.66))) + "px";
+  }
+
+  /* ---------- the frame outline (rounded, with the two cut-out corners) ---------- */
+  function drawFrame() {
+    const fr = $("#frame"), W = fr.clientWidth, H = fr.clientHeight, r = 26, path = $("#framePath");
+    if (W < 981) { path.setAttribute("d", ""); return; }
+    const LW = 104, RW = 92, ly = Math.round(H * 0.58), ry = H - 252, x = W - RW;
+    $("#frameSvg").setAttribute("viewBox", `0 0 ${W} ${H}`);
+    path.setAttribute("d",
+      `M${LW + r} 1 H${W - r - 1} Q${W - 1} 1 ${W - 1} ${r}` +
+      ` V${ry} L${x} ${ry + 58} V${H - r - 1} Q${x} ${H - 1} ${x - r} ${H - 1}` +
+      ` H${r + 1} Q1 ${H - 1} 1 ${H - r - 1}` +
+      ` V${ly + 52} L${LW} ${ly} V${r} Q${LW} 1 ${LW + r} 1 Z`);
   }
 
   /* ---------- rail ---------- */
@@ -956,6 +963,7 @@
 
   /* ---------- go ---------- */
   renderRows();
+  drawFrame(); new ResizeObserver(() => { drawFrame(); renderPanel(events[st.id]); }).observe($("#frame"));
   renderYears(); renderRail(); renderHeading(); renderStepper(); renderPanel(featured);
   startCountdown();
   loadGeo().then(() => {
