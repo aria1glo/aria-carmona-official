@@ -255,16 +255,16 @@
       display: flex; flex-direction: column; justify-content: space-between; gap: clamp(6px, 1.4vh, 16px);
       padding: clamp(66px, 9vh, 92px) clamp(24px, 5vw, 90px) clamp(34px, 5vh, 54px) clamp(24px, 4.5vw, 80px);
       min-height: 0; overflow-y: auto; scrollbar-width: none;
-      background: radial-gradient(60% 50% at 85% 10%, rgba(255,102,204,.10), transparent 70%), #050405;
+      background: #050405;
     }
     #stats .dash-body::-webkit-scrollbar { display: none; }
     .d-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
     .d-name { font-size: clamp(30px, 5.4vh, 60px); font-weight: 900; line-height: 1; letter-spacing: .01em; }
     .d-link {
-      color: #ff66cc; text-decoration: none; font-size: 14px; letter-spacing: .08em; white-space: nowrap;
-      padding: 10px 18px; border: 1px solid #ff66cc; border-radius: 999px; transition: background .25s, color .25s;
+      color: #fff; text-decoration: none; font-size: 12px; letter-spacing: .26em; text-transform: uppercase;
+      white-space: nowrap; padding-bottom: 6px; border-bottom: 1px solid #ff66cc; transition: color .25s;
     }
-    .d-link:hover { background: #ff66cc; color: #000; }
+    .d-link:hover { color: #ff66cc; }
     .d-bio { list-style: none; display: flex; flex-wrap: wrap; gap: 8px clamp(22px, 3.4vw, 54px); padding-bottom: clamp(8px, 1.8vh, 20px); border-bottom: 1px solid rgba(255,255,255,.12); }
     .d-bio b { display: block; font-size: clamp(14px, 2.2vh, 19px); font-weight: 800; }
     .d-bio span, .d-cell span, .d-row-head span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #aaa; }
@@ -275,14 +275,14 @@
     .d-cell b { display: block; font-size: clamp(30px, 6vh, 64px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .d-foot .d-cell b { font-size: clamp(24px, 4.6vh, 48px); }
     .d-cell span { display: block; margin-top: 2px; }
-    .d-cell .ul { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #ff66cc; box-shadow: 0 0 14px rgba(255,102,204,.6); transform-origin: 0 50%; }
+    .d-cell .ul { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ff66cc; transform-origin: 0 50%; }
     .d-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: clamp(4px, 1vh, 12px); }
     .d-chart-head h3 { font-size: clamp(16px, 2.4vh, 22px); font-weight: 800; }
     .d-legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #ccc; }
     .d-legend .sw { width: 14px; height: 14px; display: inline-block; border-radius: 2px; margin-left: 10px; }
     .d-legend .sw:first-child { margin-left: 0; }
     .sw.other, .bar.other { background: #8c8c8c; }
-    .sw.tdtd, .bar.tdtd { background: #ff66cc; box-shadow: 0 0 12px rgba(255,102,204,.55); }
+    .sw.tdtd, .bar.tdtd { background: #ff66cc; }
     .d-row { margin-bottom: clamp(6px, 1.5vh, 16px); }
     .d-row-head { display: flex; justify-content: space-between; align-items: baseline; }
     .d-row-head em { font-style: normal; font-size: 13px; color: #aaa; }
@@ -301,7 +301,7 @@
       #stats .dash-body { position: relative; z-index: 3; background: transparent; padding: 74px 18px 42px; gap: 8px; }
       .d-top { align-items: center; }
       .d-name { font-size: 28px; }
-      .d-link { font-size: 12px; padding: 8px 12px; background: rgba(5,4,5,.85); }
+      .d-link { font-size: 11px; letter-spacing: .2em; }
       .d-bio { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding-bottom: 8px; }
       .d-bio b { font-size: 14px; }
       .d-bio span, .d-cell span, .d-row-head span { font-size: 10px; letter-spacing: .12em; }
@@ -390,7 +390,7 @@
       <div class="dash-body">
         <div class="d-top">
           <h2 class="d-name">Aria Carmona</h2>
-          <a class="d-link" href="digitals.html">View Aria&rsquo;s digitals &rarr;</a>
+          <a class="d-link" href="digitals.html">View digitals &rarr;</a>
         </div>
         <ul class="d-bio">
           <li><b>18th January 2004</b><span>Born</span></li>

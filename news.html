@@ -130,205 +130,74 @@ NAVBAR
 /*=========================
 HERO
 =========================*/
-
 .hero{
-
-    position:relative;
-
-    width:100%;
-
-    height:72vh;
-
-    min-height:560px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    text-align:center;
-
-    overflow:hidden;
-
+    position:relative;width:100%;height:62vh;min-height:480px;
+    display:flex;align-items:flex-end;overflow:hidden;
 }
-
 .hero-bg{
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-    url("images/089A0476.jpg")
-    center center/cover no-repeat;
-
-    filter:brightness(.52);
-
+    position:absolute;inset:0;
+    background:url("images/089A0476.jpg") center 25%/cover no-repeat;
+    filter:brightness(.5);
 }
-
 .hero::after{
-
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background:linear-gradient(
-
-        rgba(0,0,0,.15),
-
-        rgba(0,0,0,.80)
-
-    );
-
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(rgba(5,4,5,0) 35%,#050405 100%);
 }
-
 .hero-content{
-
-    position:relative;
-
-    z-index:5;
-
-    max-width:900px;
-
-    padding:20px;
-
+    position:relative;z-index:2;
+    width:min(1300px,92%);margin:0 auto;padding:0 0 46px;
 }
-
 .hero-content h1{
-
-    font-size:72px;
-
-    font-weight:400;
-
-    letter-spacing:5px;
-
-    margin-bottom:18px;
-
+    font-size:clamp(46px,8vw,104px);font-weight:400;
+    letter-spacing:.02em;line-height:1;margin-bottom:20px;
 }
-
-.hero-content p{
-
-    font-size:18px;
-
-    line-height:1.8;
-
-    color:#dddddd;
-
-    max-width:720px;
-
-    margin:auto;
-
-}
+.hero-content p{font-size:15px;line-height:1.85;color:#c9c4cb;max-width:520px}
 
 /*=========================
 SECTION TITLE
 =========================*/
-
 .page-title{
-
-    text-align:center;
-
-    padding:70px 20px 30px;
-
+    width:min(1300px,92%);margin:0 auto;padding:34px 0 26px;
+    border-bottom:1px solid rgba(255,255,255,.16);
+    display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;
 }
-
-.page-title h2{
-
-    font-size:42px;
-
-    font-weight:400;
-
-    letter-spacing:3px;
-
-    margin-bottom:12px;
-
-}
-
-.page-title p{
-
-    color:#bdbdbd;
-
-    font-size:16px;
-
-}
+.page-title h2{font-size:12px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#ff66cc}
+.page-title p{color:#9d98a0;font-size:14px}
 
 /*=========================
-NEWS CARDS
+STORIES
 =========================*/
-
+.n-list{width:min(1300px,92%);margin:0 auto}
+.n-list > a{
+    display:block;text-decoration:none;color:inherit;
+    border-bottom:1px solid rgba(255,255,255,.16);
+}
 .news-tile{
-
-    width:min(1150px,92%);
-
-    margin:35px auto;
-
-    display:flex;
-
-    gap:34px;
-
-    align-items:center;
-
-    background:rgba(255,255,255,.045);
-
-    border:1px solid rgba(255,102,204,.16);
-
-    border-radius:18px;
-
-    overflow:hidden;
-
-    transition:.3s ease;
-
+    display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;
+    padding:46px 0;align-items:start;
 }
-
-.news-tile:hover{
-
-    transform:translateY(-6px);
-
-    border-color:#ff66cc;
-
-    box-shadow:0 20px 45px rgba(0,0,0,.35);
-
-}
-
 .news-tile img{
-
-    width:250px;
-
-    height:330px;
-
-    object-fit:cover;
-
-    display:block;
-
+    width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+    transition:opacity .4s ease;
 }
-
-.news-tile div{
-
-    padding:28px;
-
+.n-list > a:hover .news-tile img{opacity:.78}
+.news-tile div{max-width:660px}
+.news-tile .kicker{
+    display:block;margin-bottom:14px;color:#ff66cc;
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
 }
-
 .news-tile h2{
-
-    margin-bottom:18px;
-
-    font-weight:400;
-
-    color:white;
-
+    font-size:clamp(26px,3.2vw,40px);font-weight:400;line-height:1.15;
+    letter-spacing:.005em;margin-bottom:20px;color:#fff;
 }
-
-.news-tile p{
-
-    color:#d6d6d6;
-
-    line-height:1.8;
-
-    margin-bottom:14px;
-
+.n-list > a:hover .news-tile h2{
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;
+}
+.news-tile p{color:#a9a4ac;font-size:16px;line-height:1.85;margin-bottom:14px}
+.news-tile p:last-child{margin:26px 0 0}
+.news-tile p:last-child strong{
+    display:inline-block;padding-bottom:5px;border-bottom:1px solid #ff66cc;
+    font-weight:400;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#fff;
 }
 
 /*=========================
@@ -466,6 +335,8 @@ The newest stories and announcements from Aria Carmona.
 
 </div>
 
+<main class="n-list">
+
 <a href="milan-fashion-week-2026.html" style="text-decoration:none; color:inherit; display:block;">
 
     <div class="news-tile">
@@ -474,6 +345,7 @@ The newest stories and announcements from Aria Carmona.
 
         <div>
 
+            <span class="kicker">Milan, ITA — September 28, 2026</span>
             <h2>Aria Carmona Succeeds In Milan Fashion Week S/S27</h2>
 
             <p>
@@ -482,7 +354,7 @@ The newest stories and announcements from Aria Carmona.
 
             </p>
 
-            <p><strong>Read full story →</strong></p>
+            <p><strong>Read story</strong></p>
 
         </div>
 
@@ -498,6 +370,7 @@ The newest stories and announcements from Aria Carmona.
 
         <div>
 
+            <span class="kicker">Miami, FL — May 31, 2026</span>
             <h2>Aria Carmona Leads Miami Swim Week 2026</h2>
 
             <p>
@@ -511,7 +384,7 @@ The newest stories and announcements from Aria Carmona.
 
             </p>
 
-            <p><strong>Read full story →</strong></p>
+            <p><strong>Read story</strong></p>
 
         </div>
 
@@ -528,6 +401,7 @@ The newest stories and announcements from Aria Carmona.
 
         <div>
 
+            <span class="kicker">New York, NY — September 28, 2025</span>
             <h2>Aria Carmona Makes New York Fashion Week Debut</h2>
 
             <p>
@@ -539,7 +413,7 @@ The newest stories and announcements from Aria Carmona.
 
             </p>
 
-            <p><strong>Read full story →</strong></p>
+            <p><strong>Read story</strong></p>
 
         </div>
 
@@ -556,6 +430,7 @@ The newest stories and announcements from Aria Carmona.
 
         <div>
 
+            <span class="kicker">Miami, FL — May 31, 2025</span>
             <h2>Aria Carmona Makes Show Debut at Miami Swim Week</h2>
 
             <p>
@@ -568,7 +443,7 @@ The newest stories and announcements from Aria Carmona.
 
             </p>
 
-            <p><strong>Read full story →</strong></p>
+            <p><strong>Read story</strong></p>
 
         </div>
 
@@ -576,6 +451,7 @@ The newest stories and announcements from Aria Carmona.
 
 </a>
 
+</main>
 
 <div class="footer">
 

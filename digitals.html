@@ -25,36 +25,38 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="nav.css" />
   <style>
-    /* Digitals page: sizing on the left, photos on the right (same layout idea as the agency site, Aria styling) */
+    /* Digitals page: sizing on the left, photos on the right. Plain, ruled, no cards. */
     .dg{
       display:grid; grid-template-columns:minmax(300px,400px) 1fr; gap:clamp(30px,5vw,80px); align-items:start;
       max-width:1360px; margin:0 auto; padding:120px clamp(20px,4vw,60px) 40px;
-      background:radial-gradient(50% 40% at 85% 0%, rgba(255,102,204,.10), transparent 70%);
     }
     .dg-info{position:sticky; top:100px}
-    .dg-back{display:inline-block; margin-bottom:24px; font-size:13px; letter-spacing:.18em; color:var(--muted); text-decoration:none; transition:color .25s}
+    .dg-back{display:inline-block; margin-bottom:34px; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .25s}
     .dg-back:hover{color:var(--pink)}
-    .dg-kicker{font-size:13px; letter-spacing:.3em; color:var(--pink)}
-    .dg-info h1{font-size:clamp(40px,5vw,68px); font-weight:900; line-height:1; margin:10px 0 28px}
-    .dg-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px}
-    .dg-stat{background:rgba(255,255,255,.05); border:1px solid rgba(255,102,204,.45); border-radius:12px; padding:12px 14px}
-    .dg-stat span{display:block; font-size:12px; letter-spacing:.16em; color:var(--muted)}
-    .dg-stat b{display:block; margin-top:4px; font-size:19px; font-weight:800; color:var(--pink)}
-    .dg-show{background:rgba(255,255,255,.06); border:1px solid var(--card-line); border-radius:12px; padding:12px 14px; margin-bottom:10px; font-size:14px; line-height:1.4}
-    .dg-show span{display:block; font-size:12px; letter-spacing:.16em; color:var(--muted); margin-bottom:3px}
-    .dg-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
-    .dg-btn{display:inline-block; padding:12px 26px; border:1px solid var(--pink); border-radius:999px; color:#fff; text-decoration:none; letter-spacing:.1em; font-size:14px; transition:all .25s}
-    .dg-btn:hover{background:var(--pink); color:#000}
-    .dg-btn.ghost{border-color:var(--card-line)}
-    .dg-gallery{columns:2; column-gap:16px}
-    .dg-gallery button{display:block; width:100%; margin:0 0 16px; padding:0; break-inside:avoid; cursor:zoom-in; background:var(--card); border:1px solid var(--card-line); border-radius:16px; overflow:hidden; transition:border-color .3s, transform .3s}
-    .dg-gallery button:hover{border-color:var(--pink); transform:translateY(-4px)}
-    .dg-gallery img{width:100%; height:auto; display:block}
+    .dg-kicker{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--pink)}
+    .dg-info h1{font-size:clamp(38px,4.6vw,62px); font-weight:400; line-height:1.04; letter-spacing:.01em; margin:12px 0 32px}
+    .dg-stats{border-top:1px solid rgba(255,255,255,.16); margin-bottom:34px}
+    .dg-stat{display:flex; justify-content:space-between; align-items:baseline; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.16)}
+    .dg-stat span{font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted)}
+    .dg-stat b{font-size:19px; font-weight:400; color:#fff}
+    .dg-show{padding:14px 0 0; font-size:15px; line-height:1.5; letter-spacing:.02em}
+    .dg-show + .dg-show{margin-top:6px}
+    .dg-show span{display:block; margin-bottom:4px; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--pink)}
+    .dg-actions{display:flex; flex-wrap:wrap; align-items:center; gap:18px 30px; margin-top:38px}
+    .dg-btn{display:inline-block; padding:15px 30px; border:1px solid var(--pink); border-radius:0; color:#fff; text-decoration:none; letter-spacing:.26em; font-size:12px; transition:background .25s,color .25s}
+    .dg-btn:hover{background:var(--pink); color:#050405}
+    .dg-btn.ghost{padding:0 0 6px; border:0; border-bottom:1px solid rgba(255,255,255,.32)}
+    .dg-btn.ghost:hover{background:none; color:var(--pink); border-bottom-color:var(--pink)}
+    .dg-gallery{columns:2; column-gap:14px}
+    .dg-gallery button{display:block; width:100%; margin:0 0 14px; padding:0; break-inside:avoid; cursor:zoom-in; background:#0e0c0e; border:0; border-radius:0; overflow:hidden}
+    .dg-gallery img{width:100%; height:auto; display:block; transition:opacity .45s}
+    .dg-gallery:hover button:not(:hover) img{opacity:.6}
     @media (max-width:900px){
       .dg{grid-template-columns:1fr; padding-top:90px}
       .dg-info{position:static}
     }
     @media (max-width:560px){ .dg-gallery{columns:1} }
+    @media (prefers-reduced-motion:reduce){ .dg-gallery img,.dg-btn{transition:none} }
   </style>
 </head>
 <body>
@@ -71,8 +73,8 @@
 
   <main class="dg">
     <aside class="dg-info">
-      <a class="dg-back" href="index.html">&larr; BACK TO HOME</a>
-      <p class="dg-kicker">DIGITALS</p>
+      <a class="dg-back" href="index.html">&larr;&nbsp; Back to home</a>
+      <p class="dg-kicker">Digitals</p>
       <h1>Aria Carmona</h1>
       <div class="dg-stats">
         <div class="dg-stat"><span>HEIGHT</span><b>5'9"</b></div>
