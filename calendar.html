@@ -973,6 +973,7 @@
   }
 
   /* ---------- list with outline thumbnails ---------- */
+  const ASCENDING_YEARS = [2027];   // years listed January to December (other years list newest first)
   function renderRows() {
     const out = [];
     for (const y of years) {
@@ -982,7 +983,7 @@
           <span>${y}</span><span class="count">${n} event${n === 1 ? "" : "s"}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button></td></tr>`);
-      inYear(y).slice().reverse().forEach(e => {
+      (ASCENDING_YEARS.includes(y) ? inYear(y) : inYear(y).slice().reverse()).forEach(e => {
         out.push(`<tr class="event-row" tabindex="0" data-id="${e.id}" data-year="${y}" hidden>
           <td>${esc(fmtLong(e))}</td>
           <td>${esc(e.title)}</td>
