@@ -9,28 +9,49 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ----- arrows ----- */
-  const step = () => (slides[0].offsetWidth + 20);
   const move = dir => {
-    const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 8;
-    const atStart = slider.scrollLeft <= 8;
+    const x = slider.scrollLeft;
+    const atEnd = x + slider.clientWidth >= slider.scrollWidth - 8;
+    const atStart = x <= 8;
     if (dir > 0 && atEnd) slider.scrollTo({ left: 0 });
     else if (dir < 0 && atStart) slider.scrollTo({ left: slider.scrollWidth });
-    else slider.scrollBy({ left: step() * dir });
+    else if (dir > 0) {
+      const n = slides.find(s => s.offsetLeft > x + 8);
+      slider.scrollTo({ left: n ? n.offsetLeft : slider.scrollWidth });
+    } else {
+      const p = [...slides].reverse().find(s => s.offsetLeft < x - 8);
+      slider.scrollTo({ left: p ? p.offsetLeft : 0 });
+    }
   };
   document.querySelector('.g-prev')?.addEventListener('click', () => move(-1));
   document.querySelector('.g-next')?.addEventListener('click', () => move(1));
 
-  /* ----- counter (which slide is nearest the middle) ----- */
+  /* ----- counter + progress line ----- */
+  const pad = n => String(n).padStart(2, '0');
+  let bar = null;
+  if (countEl) {
+    const prog = document.createElement('div');
+    prog.className = 'g-progress';
+    prog.innerHTML = '<span></span>';
+    countEl.after(prog);
+    bar = prog.firstChild;
+  }
   function updateCount() {
     if (!countEl) return;
-    const mid = slider.scrollLeft + slider.clientWidth / 2;
-    let best = 0, bestD = Infinity;
-    slides.forEach((s, i) => {
-      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
-      if (d < bestD) { bestD = d; best = i; }
-    });
-    countEl.textContent = (best + 1) + ' / ' + slides.length;
+    const x = slider.scrollLeft;
+    const max = slider.scrollWidth - slider.clientWidth;
+    let best = 0;
+    slides.forEach((s, i) => { if (s.offsetLeft <= x + 8) best = i; });
+    if (max > 0 && x >= max - 8) best = slides.length - 1;
+    countEl.textContent = pad(best + 1) + ' / ' + pad(slides.length);
+    if (bar) {
+      const w = Math.min(100, Math.max(8, 100 * slider.clientWidth / slider.scrollWidth));
+      bar.style.width = w + '%';
+      bar.style.marginLeft = (max > 0 ? (100 - w) * x / max : 0) + '%';
+    }
   }
+  window.addEventListener('resize', updateCount);
+  window.addEventListener('load', updateCount);
   slider.addEventListener('scroll', () => requestAnimationFrame(updateCount), { passive: true });
   updateCount();
 
@@ -58,7 +79,7 @@
     cur = (i + imgs.length) % imgs.length;
     lbImg.src = imgs[cur].src;
     lbImg.alt = imgs[cur].alt;
-    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+    lbCount.textContent = pad(cur + 1) + ' / ' + pad(imgs.length);
   }
   const open = i => { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); };
   const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
